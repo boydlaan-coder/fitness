@@ -1,0 +1,71 @@
+/* Vandaag. Only this screen's rules; tokens and shared components live in base.css. */
+
+.today-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+/* The gap already spaces it below. */
+.today-stack > .section-title {
+  margin: var(--s3) 0 0;
+}
+
+.today-card-meta {
+  margin: 0 0 var(--s1);
+  color: var(--text-muted);
+  font-size: var(--fs-s);
+}
+
+.today-card-title {
+  margin: 0 0 var(--s3);
+  font-size: var(--fs-l);
+}
+
+.today-card-notes {
+  margin: 0 0 var(--s3);
+}
+
+.today-plan-exercises {
+  margin: 0 0 var(--s4);
+  padding: 0;
+  list-style: none;
+}
+
+/* Name · set count: the count keeps its own column, whatever the name's length. */
+.today-plan-exercise {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: var(--s1) 0;
+}
+
+.today-plan-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.today-plan-sets {
+  flex: none;
+  color: var(--text-muted);
+}
+
+/* The sync line: quiet, under everything else. */
+.today-sync {
+  margin: var(--s5) 0 0;
+  color: var(--text-muted);
+  font-size: var(--fs-s);
+  text-align: center;
+}
+
+/* "Sleutel ontbreekt — Instellingen" is the one sync line that leads somewhere. */
+.today-sync-link {
+  min-width: var(--tap-s);
+  min-height: var(--tap-s);
+  padding: 0 var(--s2);
+  border: 0;
+  background: none;
+  color: var(--accent);
+  text-decoration: underline;
+  cursor: pointer;
+}

@@ -1,0 +1,174 @@
+/* Geschiedenis, one workout (history-detail) and Voortgang (progress). Only these screens' rules;
+   tokens and shared components live in base.css. */
+
+/* "‹ Terug" lines up with the title below it. */
+.history-back,
+.progress-back {
+  min-height: var(--tap-s);
+  padding: 0 var(--s3) 0 0;
+}
+
+/* Geschiedenis: each row is one button. */
+.history-row {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--s1);
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--s2) 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.history-row-title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.history-row-meta {
+  color: var(--text-muted);
+  font-size: var(--fs-s);
+}
+
+/* One workout */
+.history-detail-meta {
+  margin: 0 0 var(--s4);
+  color: var(--text-muted);
+  font-size: var(--fs-s);
+}
+
+.history-notes {
+  margin: var(--s2) 0 var(--s4);
+}
+
+.history-exercise {
+  margin-bottom: var(--s3);
+}
+
+.history-exercise-title {
+  margin: 0;
+  font-size: var(--fs-m);
+}
+
+/* The exercise name leads to its Voortgang. */
+.history-exercise-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  width: 100%;
+  min-height: var(--tap-s);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.history-exercise-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.history-exercise-more {
+  flex: none;
+  color: var(--accent);
+  font-size: var(--fs-s);
+  font-weight: 400;
+}
+
+.history-sets {
+  margin: var(--s2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Nr · value · warm-up · done */
+.history-set {
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr) auto 1.5em;
+  align-items: baseline;
+  gap: var(--s3);
+  padding: var(--s1) 0;
+}
+
+.history-set.is-open {
+  color: var(--text-muted);
+}
+
+.history-set-nr,
+.history-set-tag {
+  color: var(--text-muted);
+  font-size: var(--fs-s);
+}
+
+.history-set-check {
+  color: var(--ok);
+  text-align: right;
+}
+
+.history-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  margin-top: var(--s5);
+}
+
+/* Voortgang */
+.progress-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.progress-axis {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.progress-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.progress-dot {
+  fill: var(--accent);
+}
+
+.progress-caption {
+  margin: var(--s2) 0 0;
+  color: var(--text-muted);
+  font-size: var(--fs-s);
+  text-align: center;
+}
+
+/* Date · best set · estimated 1RM; wraps on a narrow screen instead of widening it. */
+.progress-session {
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: baseline;
+  gap: var(--s1) var(--s3);
+}
+
+.progress-session-date {
+  min-width: 6.5em;
+  color: var(--text-muted);
+  font-size: var(--fs-s);
+}
+
+.progress-session-set {
+  font-weight: 600;
+}
+
+.progress-session-1rm {
+  margin-left: auto;
+  color: var(--text-muted);
+  font-size: var(--fs-s);
+}

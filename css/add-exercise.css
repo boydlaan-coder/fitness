@@ -1,0 +1,73 @@
+/* Oefening toevoegen and its sheet. Only this screen's rules; tokens and shared components live in base.css. */
+
+/* "‹ Terug" lines up with the title below it, as on the other screens. */
+.add-back {
+  min-height: var(--tap-s);
+  padding: 0 var(--s3) 0 0;
+}
+
+.add-search {
+  margin-bottom: var(--s4);
+}
+
+/* The typed name can be one long word: it wraps instead of widening the screen. */
+.add-new {
+  margin-bottom: var(--s4);
+  overflow-wrap: anywhere;
+}
+
+/* A result row is one button from edge to edge, so a tap anywhere on the row picks it. */
+.add-item {
+  padding: 0;
+}
+
+.add-result {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--s1);
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--s2) var(--s4);
+  border: 0;
+  background: none;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.add-alias {
+  font-size: var(--fs-s);
+}
+
+/* The new-exercise sheet */
+.add-hint {
+  margin: 0;
+  font-size: var(--fs-s);
+}
+
+.add-all {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin-top: var(--s3);
+}
+
+/* "Opslaan" stays at the bottom of the sheet, within reach of the thumb, however long the form.
+   The shadow covers the sheet's bottom padding, so no chip shows through below the buttons. */
+.add-actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding-top: var(--s3);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: 0 var(--s6) 0 var(--s5) var(--surface);
+}
+
+.add-unknown.btn {
+  min-height: var(--tap-s);
+  font-size: var(--fs-s);
+}

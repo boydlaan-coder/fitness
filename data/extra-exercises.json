@@ -1,0 +1,167 @@
+[
+  {
+    "id": "x-barbell-thruster",
+    "name": "Barbell Thruster",
+    "nl": ["thruster"],
+    "equipment": "barbell",
+    "category": "strength",
+    "force": "push",
+    "mechanic": "compound",
+    "primary": ["quadriceps", "shoulders"],
+    "secondary": ["glutes", "triceps"]
+  },
+  {
+    "id": "x-burpee-broad-jump",
+    "name": "Burpee Broad Jump",
+    "nl": [],
+    "equipment": "body only",
+    "category": "cardio",
+    "force": "push",
+    "mechanic": "compound",
+    "primary": ["quadriceps"],
+    "secondary": ["calves", "chest", "glutes", "hamstrings", "shoulders"]
+  },
+  {
+    "id": "x-devil-press",
+    "name": "Devil Press",
+    "nl": [],
+    "equipment": "dumbbell",
+    "category": "strength",
+    "force": "pull",
+    "mechanic": "compound",
+    "primary": ["shoulders"],
+    "secondary": ["chest", "glutes", "hamstrings", "triceps"]
+  },
+  {
+    "id": "x-double-unders",
+    "name": "Double Unders",
+    "nl": [],
+    "equipment": "other",
+    "category": "cardio",
+    "force": "push",
+    "mechanic": "compound",
+    "primary": ["calves"],
+    "secondary": ["forearms", "quadriceps", "shoulders"]
+  },
+  {
+    "id": "x-dumbbell-snatch",
+    "name": "Dumbbell Snatch",
+    "nl": [],
+    "equipment": "dumbbell",
+    "category": "strength",
+    "force": "pull",
+    "mechanic": "compound",
+    "primary": ["shoulders"],
+    "secondary": ["glutes", "hamstrings", "lower back", "quadriceps", "traps"]
+  },
+  {
+    "id": "x-ghd-sit-up",
+    "name": "GHD Sit-Up",
+    "nl": [],
+    "equipment": "other",
+    "category": "strength",
+    "force": "pull",
+    "mechanic": "isolation",
+    "primary": ["abdominals"],
+    "secondary": []
+  },
+  {
+    "id": "x-hollow-hold",
+    "name": "Hollow Hold",
+    "nl": ["hollow body"],
+    "equipment": "body only",
+    "category": "strength",
+    "force": "static",
+    "mechanic": "isolation",
+    "primary": ["abdominals"],
+    "secondary": []
+  },
+  {
+    "id": "x-kipping-pull-up",
+    "name": "Kipping Pull-Up",
+    "nl": [],
+    "equipment": "body only",
+    "category": "strength",
+    "force": "pull",
+    "mechanic": "compound",
+    "primary": ["lats"],
+    "secondary": ["abdominals", "biceps", "middle back"]
+  },
+  {
+    "id": "x-landmine-press",
+    "name": "Landmine Press",
+    "nl": [],
+    "equipment": "barbell",
+    "category": "strength",
+    "force": "push",
+    "mechanic": "compound",
+    "primary": ["shoulders"],
+    "secondary": ["abdominals", "chest", "triceps"]
+  },
+  {
+    "id": "x-sandbag-carry",
+    "name": "Sandbag Carry",
+    "nl": ["zandzak dragen"],
+    "equipment": "other",
+    "category": "strongman",
+    "force": "static",
+    "mechanic": "compound",
+    "primary": ["abdominals", "middle back"],
+    "secondary": ["biceps", "forearms", "glutes", "lower back", "quadriceps", "traps"]
+  },
+  {
+    "id": "x-ski-erg",
+    "name": "Ski Erg",
+    "nl": ["skierg"],
+    "equipment": "machine",
+    "category": "cardio",
+    "force": "pull",
+    "mechanic": "compound",
+    "primary": ["lats"],
+    "secondary": ["abdominals", "shoulders", "triceps"]
+  },
+  {
+    "id": "x-sled-pull",
+    "name": "Sled Pull",
+    "nl": ["slee trekken"],
+    "equipment": "other",
+    "category": "strength",
+    "force": "pull",
+    "mechanic": "compound",
+    "primary": ["lats", "middle back"],
+    "secondary": ["biceps", "forearms"]
+  },
+  {
+    "id": "x-toes-to-bar",
+    "name": "Toes-to-Bar",
+    "nl": ["toes to bar", "t2b"],
+    "equipment": "body only",
+    "category": "strength",
+    "force": "pull",
+    "mechanic": "compound",
+    "primary": ["abdominals"],
+    "secondary": ["forearms", "lats"]
+  },
+  {
+    "id": "x-two-hand-kettlebell-swing",
+    "name": "Two-Hand Kettlebell Swing",
+    "nl": ["kettlebell swing", "kb swing"],
+    "equipment": "kettlebells",
+    "category": "strength",
+    "force": "pull",
+    "mechanic": "compound",
+    "primary": ["glutes", "hamstrings"],
+    "secondary": ["forearms", "lower back", "shoulders"]
+  },
+  {
+    "id": "x-wall-ball",
+    "name": "Wall Ball",
+    "nl": ["wallball"],
+    "equipment": "medicine ball",
+    "category": "plyometrics",
+    "force": "push",
+    "mechanic": "compound",
+    "primary": ["quadriceps", "shoulders"],
+    "secondary": ["abdominals", "glutes", "triceps"]
+  }
+]

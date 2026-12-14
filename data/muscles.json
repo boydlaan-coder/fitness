@@ -1,0 +1,34 @@
+{
+  "muscles": {
+    "abdominals": "Buik",
+    "abductors": "Buitenkant heup",
+    "adductors": "Binnenkant dij",
+    "biceps": "Biceps",
+    "calves": "Kuiten",
+    "chest": "Borst",
+    "forearms": "Onderarmen",
+    "glutes": "Billen",
+    "hamstrings": "Hamstrings",
+    "lats": "Brede rugspier",
+    "lower back": "Onderrug",
+    "middle back": "Middenrug",
+    "neck": "Nek",
+    "quadriceps": "Bovenbeen voor",
+    "shoulders": "Schouders",
+    "traps": "Monnikskap",
+    "triceps": "Triceps"
+  },
+  "groups": [
+    { "id": "chest", "label": "Borst", "primary": ["chest"] },
+    { "id": "back", "label": "Rug", "primary": ["lats", "middle back"] },
+    { "id": "shoulders", "label": "Schouders", "primary": ["shoulders"] },
+    { "id": "biceps", "label": "Biceps", "primary": ["biceps"] },
+    { "id": "triceps", "label": "Triceps", "primary": ["triceps"] },
+    { "id": "quadriceps", "label": "Benen voor", "primary": ["quadriceps"] },
+    { "id": "hamstrings", "label": "Benen achter", "primary": ["hamstrings"] },
+    { "id": "glutes", "label": "Billen", "primary": ["glutes"] },
+    { "id": "calves", "label": "Kuiten", "primary": ["calves"] },
+    { "id": "abdominals", "label": "Buik", "primary": ["abdominals"] },
+    { "id": "lower-back", "label": "Onderrug", "primary": ["lower back"] }
+  ]
+}

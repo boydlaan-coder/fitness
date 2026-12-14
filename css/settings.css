@@ -1,0 +1,67 @@
+/* Instellingen. Only this screen's rules; tokens and shared components live in base.css. */
+
+.settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  margin-bottom: var(--s4);
+}
+
+/* The gap sets the rhythm inside a section, so the shared margins (titles, fields) step aside. */
+.settings-section > * {
+  margin: 0;
+}
+
+.settings-hint {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-s);
+}
+
+/* WebKit keeps a native select at its own small height. Drawn plainly it takes the field's size,
+   and a chevron shows that it opens a list. */
+.settings-picker {
+  position: relative;
+}
+
+.settings-picker::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: var(--s4);
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--text-muted);
+  border-bottom: 2px solid var(--text-muted);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.settings-select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: calc(2 * var(--s4) + 8px);
+}
+
+/* A live region: it stays in place while empty, so a new result is announced. */
+.settings-result {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.settings-result:not(:empty) {
+  margin-top: var(--s3);
+}
+
+.settings-result.is-ok {
+  color: var(--ok);
+}
+
+.settings-version {
+  margin: var(--s5) 0 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--fs-s);
+  font-variant-numeric: tabular-nums;
+}

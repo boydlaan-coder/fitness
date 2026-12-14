@@ -1,0 +1,281 @@
+/* The workout screen and its sheets. Only this screen's rules; tokens and shared components live in
+   base.css. Sets are ticked with one thumb: every control is at least --tap-s, the tick --tap. */
+
+/* The bar at the top: elapsed time, the rest countdown, "Rust klaar". It stays in view while the
+   list scrolls and keeps one height in every state, so nothing below it jumps. It spans the
+   screen's padding, edge to edge. */
+.workout-bar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: var(--tap);
+  margin: calc(-1 * var(--s4)) calc(-1 * var(--s4)) var(--s4);
+  padding: var(--s1) var(--s4);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.workout-bar.is-ended {
+  border-bottom-color: var(--ok);
+  background: var(--ok);
+  color: var(--accent-text);
+}
+
+.workout-stack {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.workout-bar-label {
+  color: var(--text-muted);
+  font-size: var(--fs-s);
+}
+
+.workout-bar.is-ended .workout-bar-label {
+  color: inherit;
+}
+
+.workout-countdown {
+  color: var(--accent);
+  font-size: var(--fs-xl);
+  font-weight: 600;
+}
+
+/* Both values take the countdown's line height: "Duur" and "Rust" sit on one line, and the bar
+   keeps one height whatever it shows. */
+.workout-clock,
+.workout-countdown {
+  line-height: calc(var(--fs-xl) * 1.15);
+}
+
+.workout-rest {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.workout-rest > .workout-stack {
+  margin-right: auto;
+}
+
+.workout-bar .workout-rest-btn {
+  min-width: var(--tap-s);
+  min-height: var(--tap-s);
+  padding: 0 var(--s2);
+}
+
+.workout-rest-done {
+  flex: 1;
+  min-height: var(--tap-s);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--fs-l);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* The short flash when the rest is over. base.css shortens every animation to nothing when the
+   phone asks for reduced motion; then the bar alone carries the message. */
+.workout-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--ok);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.workout-flash.is-on {
+  animation: workout-flash 0.7s ease-out;
+}
+
+@keyframes workout-flash {
+  15% {
+    opacity: 0.4;
+  }
+}
+
+/* The title is typed in place: it looks like the heading it is. */
+.workout-head {
+  margin-bottom: var(--s4);
+}
+
+.workout-head > .screen-title {
+  margin: 0;
+}
+
+.workout-title {
+  width: 100%;
+  min-height: var(--tap-s);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+}
+
+.workout-title::placeholder {
+  color: var(--text-muted);
+}
+
+.workout-when {
+  margin: var(--s1) 0 0;
+  color: var(--text-muted);
+  font-size: var(--fs-s);
+}
+
+/* One card per exercise */
+.workout-list,
+.workout-exercise,
+.workout-sets,
+.workout-actions,
+.workout-menu,
+.workout-summary {
+  display: flex;
+  flex-direction: column;
+}
+
+.workout-list {
+  gap: var(--s4);
+}
+
+.workout-exercise,
+.workout-sets {
+  gap: var(--s2);
+}
+
+.workout-exercise-name {
+  margin: 0;
+  font-size: var(--fs-m);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.workout-note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-s);
+}
+
+.workout-last {
+  min-height: var(--tap-s);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: var(--fs-s);
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+/* Set rows: number · the track's fields · tick. The − and + row under the first set still to do
+   uses the same columns, so each pair sits under its own field. */
+.workout-set-head,
+.workout-set,
+.workout-steps {
+  display: grid;
+  grid-template-columns: var(--tap-s) repeat(2, minmax(0, 1fr)) var(--tap);
+  gap: var(--s2);
+  align-items: center;
+}
+
+.workout-sets.is-single > * {
+  grid-template-columns: var(--tap-s) minmax(0, 1fr) var(--tap);
+}
+
+.workout-set-head {
+  color: var(--text-muted);
+  font-size: var(--fs-s);
+  text-align: center;
+}
+
+.workout-set .workout-set-nr {
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: var(--fs-m);
+  font-weight: 600;
+}
+
+.workout-set.is-warmup .workout-set-nr {
+  color: var(--warn);
+}
+
+/* The kg and reps fields keep base.css's big numbers; the narrow column leaves no room for padding. */
+.workout-set .workout-input {
+  min-width: 0;
+  padding: 0 var(--s1);
+}
+
+.workout-set.is-done .workout-input {
+  background: var(--surface-2);
+}
+
+.workout-set .workout-done {
+  height: var(--tap);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+.workout-set.is-done .workout-done {
+  border-color: var(--ok);
+  background: var(--ok);
+  color: var(--accent-text);
+}
+
+.workout-steps > :first-child {
+  grid-column-start: 2;
+}
+
+.workout-step-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s1);
+}
+
+.workout-steps .workout-step {
+  min-width: 0;
+  min-height: var(--tap-s);
+  padding: 0;
+}
+
+.workout-actions {
+  gap: var(--s3);
+  margin-top: var(--s5);
+}
+
+/* The sheets: a set's menu, and the summary before "Afronden". */
+.workout-menu,
+.workout-summary {
+  gap: var(--s3);
+}
+
+.workout-summary-total {
+  margin: 0;
+  font-size: var(--fs-l);
+  font-weight: 600;
+}
+
+.workout-summary-row {
+  justify-content: space-between;
+}
+
+/* "Afronden" stays in reach at the bottom of the sheet, however many muscles the list holds. The
+   shadow covers the sheet's bottom padding, so no row shows through below the buttons. */
+.workout-summary-actions {
+  position: sticky;
+  bottom: 0;
+  padding-top: var(--s3);
+  background: var(--surface);
+  box-shadow: 0 var(--s6) 0 var(--s5) var(--surface);
+}

@@ -1,0 +1,631 @@
+/* The look of the whole app (the CP3 contract): the tokens, the page chrome (banners, tab bar) and
+   the shared components that ui/common.js and every screen use. A screen's own file styles only
+   that screen, with these tokens. Calm and plain, high contrast, made for one hand in a gym: big
+   targets, big numbers. */
+
+/* ----- Tokens: light by default, dark when the phone is ----- */
+
+:root {
+  color-scheme: light dark;
+
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-2: #eef0f3;
+  --text: #11151a;
+  --text-muted: #5b6470;
+  --border: #dde1e6;
+  --accent: #1d4ed8;
+  --accent-text: #ffffff;
+  --ok: #15803d;
+  --warn: #b45309;
+  --danger: #b91c1c;
+  --focus: var(--accent);
+  --backdrop: rgb(17 21 26 / 0.45);
+  --shadow: 0 8px 28px rgb(17 21 26 / 0.18);
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --radius: 12px;
+  --radius-s: 8px;
+
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --fs-s: 14px;
+  --fs-m: 17px;
+  --fs-l: 20px;
+  --fs-xl: 28px;
+  --fs-num: 30px;
+
+  --tap: 56px;
+  --tap-s: 44px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1116;
+    --surface: #171b22;
+    --surface-2: #1f242d;
+    --text: #eef1f5;
+    --text-muted: #9aa4b2;
+    --border: #2a313c;
+    --accent: #5b8cff;
+    --accent-text: #0e1116;
+    --ok: #4ade80;
+    --warn: #fbbf24;
+    --danger: #f87171;
+    --backdrop: rgb(0 0 0 / 0.6);
+    --shadow: 0 8px 28px rgb(0 0 0 / 0.5);
+  }
+}
+
+/* ----- The page ----- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  touch-action: manipulation; /* two quick taps on a stepper never zoom */
+}
+
+body {
+  margin: 0;
+  padding-top: env(safe-area-inset-top);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: var(--fs-m);
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+/* 16 px or more: iOS zooms in on a smaller field. */
+input,
+select,
+textarea {
+  font-size: max(16px, 1em);
+}
+
+a {
+  color: var(--accent);
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Focus lands on main when the screen changes; it is not a control. */
+main:focus {
+  outline: none;
+}
+
+.banners:empty {
+  display: none;
+}
+
+/* A screen's root, which each screen wraps itself in: room below for the tab bar and the home bar. */
+.screen {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--s4) max(var(--s4), env(safe-area-inset-right))
+    calc(var(--tap) + env(safe-area-inset-bottom) + var(--s6)) max(var(--s4), env(safe-area-inset-left));
+}
+
+/* ----- Text ----- */
+
+.screen-title {
+  margin: var(--s2) 0 var(--s4);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.section-title {
+  margin: var(--s5) 0 var(--s3);
+  font-size: var(--fs-l);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.empty {
+  margin: var(--s4) 0;
+  padding: var(--s4);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ----- Cards and lists ----- */
+
+.card {
+  padding: var(--s4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.card > :first-child {
+  margin-top: 0;
+}
+
+.card > :last-child {
+  margin-bottom: 0;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  list-style: none;
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: var(--tap);
+  padding: var(--s2) var(--s4);
+}
+
+.list-item + .list-item {
+  border-top: 1px solid var(--border);
+}
+
+/* A list item that is itself the button or the link. */
+button.list-item,
+a.list-item {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  background: none;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button.list-item:active,
+a.list-item:active,
+.list-item > button:active {
+  background: var(--surface-2);
+}
+
+/* Inside the list's rounded clip, so the focus ring stays whole. */
+.list-item:focus-visible,
+.list-item :focus-visible {
+  outline-offset: -3px;
+}
+
+/* ----- Buttons ----- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  min-height: var(--tap);
+  padding: var(--s2) var(--s5);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: var(--fs-m);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.btn:active:not(:disabled) {
+  opacity: 0.75;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.btn-secondary {
+  border-color: var(--border);
+  background: var(--surface);
+}
+
+/* Destructive, said calmly: red words, no red block. */
+.btn-danger {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--danger);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--accent);
+}
+
+.btn-block {
+  display: flex;
+  width: 100%;
+}
+
+.icon-btn {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap-s);
+  min-height: var(--tap-s);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: transparent;
+  color: var(--text);
+  font-size: var(--fs-l);
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.icon-btn:active:not(:disabled) {
+  background: var(--surface-2);
+}
+
+/* ----- Chips: a muscle as primary (filled), secondary (outlined) or off (plain) ----- */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-s);
+  padding: 0 var(--s4);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--fs-m);
+  line-height: 1.2;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.chip:active {
+  opacity: 0.75;
+}
+
+.chip.is-primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+.chip.is-secondary {
+  padding: 0 calc(var(--s4) - 1px);
+  border: 2px solid var(--accent);
+  font-weight: 600;
+}
+
+/* ----- Fields ----- */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin: 0 0 var(--s4);
+}
+
+.field-label {
+  color: var(--text-muted);
+  font-size: var(--fs-s);
+  font-weight: 600;
+}
+
+.input {
+  width: 100%;
+  min-height: var(--tap);
+  padding: var(--s3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--fs-m);
+}
+
+input.input,
+textarea.input {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+textarea.input {
+  min-height: calc(2 * var(--tap));
+  resize: vertical;
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+.input:disabled {
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+
+/* Kg and reps: big numbers. */
+.input.num {
+  font-size: var(--fs-num);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ----- Toast: above the tab bar, colours inverted to stand out ----- */
+
+.toast {
+  position: fixed;
+  z-index: 50;
+  right: max(var(--s4), env(safe-area-inset-right));
+  bottom: calc(var(--tap) + env(safe-area-inset-bottom) + var(--s3));
+  left: max(var(--s4), env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  max-width: 560px;
+  margin: 0 auto;
+  padding: var(--s3) var(--s4);
+  border-radius: var(--radius);
+  background: var(--text);
+  color: var(--bg);
+  box-shadow: var(--shadow);
+  animation: toast-in 160ms ease-out;
+}
+
+.toast-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.toast-action {
+  flex: none;
+  min-width: var(--tap-s);
+  min-height: var(--tap-s);
+  padding: 0 var(--s3);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-s);
+  background: transparent;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.toast :focus-visible {
+  outline-color: currentColor;
+}
+
+/* ----- Sheet: a modal panel from the bottom, within thumb reach ----- */
+
+.sheet-backdrop {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  background: var(--backdrop);
+  touch-action: none;
+  animation: backdrop-in 160ms ease-out;
+}
+
+.sheet {
+  position: fixed;
+  z-index: 41;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  max-width: 640px;
+  max-height: 88vh;
+  max-height: 88dvh;
+  margin: 0 auto;
+  padding: var(--s4) max(var(--s4), env(safe-area-inset-right))
+    calc(var(--s4) + env(safe-area-inset-bottom)) max(var(--s4), env(safe-area-inset-left));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  animation: sheet-in 200ms ease-out;
+}
+
+/* Focus lands on the sheet itself when it opens; it is not a control. */
+.sheet:focus {
+  outline: none;
+}
+
+.sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  margin-bottom: var(--s3);
+}
+
+.sheet-title {
+  min-width: 0;
+  margin: 0;
+  font-size: var(--fs-l);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.sheet-message {
+  margin: var(--s2) 0 var(--s5);
+}
+
+.sheet-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+/* ----- Banners: across the top, a coloured edge for the tone ----- */
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3) max(var(--s4), env(safe-area-inset-right)) var(--s3) max(var(--s4), env(safe-area-inset-left));
+  border-bottom: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: var(--fs-s);
+}
+
+.banner-warn {
+  border-left-color: var(--warn);
+}
+
+.banner-danger {
+  border-left-color: var(--danger);
+}
+
+.banner:has(.banner-action) {
+  cursor: pointer;
+}
+
+.banner-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.banner-action {
+  flex: none;
+  min-width: var(--tap-s);
+  min-height: var(--tap-s);
+  padding: 0 var(--s3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ----- Tab bar: fixed at the bottom, above the home bar ----- */
+
+.tabbar {
+  position: fixed;
+  z-index: 10;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.tabbar a {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: var(--tap);
+  padding: 0 var(--s1);
+  color: var(--text-muted);
+  font-size: var(--fs-s);
+  font-weight: 600;
+  text-decoration: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* The screen on view: the accent and a bar on top, so colour is not the only sign. */
+.tabbar a[aria-current="page"] {
+  box-shadow: inset 0 3px 0 var(--accent);
+  color: var(--accent);
+}
+
+.tabbar a:focus-visible {
+  outline-offset: -3px;
+}
+
+/* ----- Motion: short, and none when the phone asks for less ----- */
+
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--s2));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

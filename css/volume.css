@@ -1,0 +1,117 @@
+/* Volume. Only this screen's rules; tokens and shared components live in base.css.
+   Numbers and bars only: one accent for every bar, never a warning colour. */
+
+.volume-weeknav {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-bottom: var(--s4);
+}
+
+/* At either end of the 8 weeks the arrow rests, visibly. */
+.volume-step:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.volume-week-label {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.volume-week-name {
+  margin: 0;
+  font-size: var(--fs-l);
+  font-weight: 600;
+}
+
+.volume-week-range {
+  margin: var(--s1) 0 0;
+  color: var(--text-muted);
+  font-size: var(--fs-s);
+}
+
+.volume-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Label · bar · number. Fixed outer columns, so every bar starts and ends in the same place. */
+.volume-row {
+  display: grid;
+  grid-template-columns: minmax(0, 9em) minmax(0, 1fr) 5ch;
+  align-items: center;
+  gap: var(--s3);
+  width: 100%;
+  min-height: var(--tap-s);
+  padding: var(--s2) 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.volume-row:active {
+  background: var(--surface-2);
+}
+
+.volume-row-label {
+  overflow-wrap: anywhere;
+}
+
+.volume-bar {
+  display: block;
+  height: var(--s3);
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.volume-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.volume-row-value {
+  font-weight: 600;
+  text-align: right;
+}
+
+.volume-unknown {
+  margin-top: var(--s3);
+}
+
+.volume-note {
+  margin: var(--s5) 0 0;
+  color: var(--text-muted);
+  font-size: var(--fs-s);
+}
+
+/* The sheet that lists what fed a muscle. */
+.volume-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.volume-sheet .volume-note {
+  margin: 0;
+}
+
+.volume-contributor {
+  justify-content: space-between;
+}
+
+.volume-contributor-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.volume-contributor-value {
+  flex: none;
+  font-weight: 600;
+}
